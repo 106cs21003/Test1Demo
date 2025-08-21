@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+      color: white;
+    }
+
+    /* Floating circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, orange, red);
+      opacity: 0.7;
+      animation: float 6s infinite ease-in-out;
+    }
+    .circle1 { width: 150px; height: 150px; top: 10%; left: 15%; animation-delay: 0s; }
+    .circle2 { width: 100px; height: 100px; bottom: 15%; right: 20%; animation-delay: 2s; }
+    .circle3 { width: 80px; height: 80px; top: 30%; right: 30%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Login box */
+    .login-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 50px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      animation: pop 0.8s ease-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .login-box h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+      text-shadow: 0 0 10px orange;
+    }
+
+    /* Input fields */
+    .input-box {
+      margin: 15px 0;
+    }
+
+    .input-box input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      text-align: center;
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+
+    .input-box input::placeholder {
+      color: #ddd;
+    }
+
+    /* Button */
+    .btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(45deg, orange, red);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px orange;
+    }
+
+    .forgot {
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #ddd;
+      cursor: pointer;
+    }
+    .forgot:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating circles -->
+  <div class="circle circle1"></div>
+  <div class="circle circle2"></div>
+  <div class="circle circle3"></div>
+
+  <!-- Login form -->
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <div class="input-box">
+        <input type="text" placeholder="Username" required>
+      </div>
+      <div class="input-box">
+        <input type="password" placeholder="Password" required>
+      </div>
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+    <div class="forgot">Forgot your password?</div>
+  </div>
+
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault(); // stop actual form submit
+      window.location.href = "succes.html"; // redirect
+    });
+  </script>
+</body>
+</html>

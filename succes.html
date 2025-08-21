@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Successful</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      background: linear-gradient(135deg, #1e1e2f, #3a3a5a);
+      color: white;
+    }
+
+    /* Floating circles background */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, orange, red);
+      opacity: 0.7;
+      animation: float 6s infinite ease-in-out;
+    }
+    .circle1 { width: 150px; height: 150px; top: 10%; left: 15%; animation-delay: 0s; }
+    .circle2 { width: 100px; height: 100px; bottom: 15%; right: 20%; animation-delay: 2s; }
+    .circle3 { width: 80px; height: 80px; top: 30%; right: 30%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* Success card */
+    .success-box {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 40px 60px;
+      border-radius: 20px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      animation: pop 0.8s ease-out;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Success icon */
+    .checkmark {
+      font-size: 60px;
+      color: limegreen;
+      text-shadow: 0 0 15px limegreen;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Text */
+    h1 {
+      margin-top: 15px;
+      font-size: 2rem;
+      color: white;
+      text-shadow: 0 0 10px limegreen;
+    }
+
+    p {
+      margin-top: 10px;
+      font-size: 1rem;
+      color: #ddd;
+    }
+
+    /* Button */
+    .btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(45deg, orange, red);
+      color: white;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px orange;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating circles -->
+  <div class="circle circle1"></div>
+  <div class="circle circle2"></div>
+  <div class="circle circle3"></div>
+
+  <!-- Success box -->
+  <div class="success-box">
+    <div class="checkmark">✅</div>
+    <h1>Login Successful!</h1>
+    <p>Welcome back, you have successfully signed in.</p>
+    <button class="btn" onclick="window.location.href='index.html'">Go Back</button>
+  </div>
+</body>
+</html>
